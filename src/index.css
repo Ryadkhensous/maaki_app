@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  --color-lavender: #9F7AEA;
+  --color-mint: #48BB78;
+  --color-coral: #FC8181;
+  --color-bg-light: #F7FAFC;
+  --color-bg-dark: #1A202C;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-poppins;
+  }
+  
+  body {
+    @apply font-inter antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-800/50 shadow-xl rounded-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-lavender hover:bg-lavender/90 text-white font-semibold py-3 px-6 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-mint hover:bg-mint/90 text-white font-semibold py-3 px-6 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+  
+  .btn-sos {
+    @apply bg-coral hover:bg-coral/90 text-white font-bold py-4 px-8 rounded-full shadow-lg shadow-coral/30 transition-all active:scale-90 animate-pulse;
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center gap-1 p-2 text-slate-500 dark:text-slate-400 hover:text-lavender dark:hover:text-lavender transition-colors;
+  }
+
+  .nav-item.active {
+    @apply text-lavender font-semibold;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
